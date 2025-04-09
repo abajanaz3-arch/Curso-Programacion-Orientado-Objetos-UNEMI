@@ -1,0 +1,42 @@
+@startuml
+class Cliente {
+  - nombre: str
+  - tipo: str
+  + solicitar_servicio(): void
+}
+
+class Servicio {
+  - nombre: str
+  - duracion_estimada: int
+}
+
+class Cajero {
+  - nombre: str
+  - id: int
+  + atender_cliente(cliente: Cliente): void
+}
+
+class Transaccion {
+  - cliente: Cliente
+  - servicio: Servicio
+  - cajero: Cajero
+  - timestamp: datetime
+}
+
+class Banco {
+  - cola_normales: Cola
+  - cola_preferentes: Cola
+  - pila_transacciones: Pila
+  + agregar_cliente(cliente: Cliente): void
+  + atender_cliente(): void
+  + buscar_cliente(nombre: str): Cliente
+}
+
+Cliente "1" -- "1" Servicio : solicita >
+Cajero "1" -- "*" Transaccion : atiende >
+Cliente "1" -- "*" Transaccion : genera >
+Servicio "1" -- "*" Transaccion : pertenece a >
+Banco "1" -- "*" Cliente : contiene >
+Banco "1" -- "*" Cajero : contiene >
+Banco "1" -- "*" Transaccion : registra >
+@enduml
