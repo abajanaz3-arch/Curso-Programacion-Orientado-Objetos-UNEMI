@@ -3,10 +3,10 @@ from src.tads.tad import Queue, Stack
 from src.dominios.dominio import Transaccion
 
 class Banco:
-    def __init__(self):
-        self.cola_normales = Queue()
-        self.cola_preferentes = Queue()
-        self.pila_transacciones = Stack()
+    def __init__(self): # Constructor
+        self.cola_normales = Queue() # Clase Cola
+        self.cola_preferentes = Queue() # Clase Cola
+        self.pila_transacciones = Stack() # Clase Pila
 
     def agregar_cliente(self, cliente):
         if cliente.tipo == "Preferente":
@@ -29,6 +29,7 @@ class Banco:
         self.pila_transacciones.push(transaccion)
 
     def buscar_cliente(self, nombre):
+                       # Concatenar listados (colas) de clientes
         for cliente in list(self.cola_preferentes) + list(self.cola_normales):
             if cliente.nombre == nombre:
                 return cliente

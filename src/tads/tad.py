@@ -1,4 +1,4 @@
-class Stack:
+class Stack: # Pila
     def __init__(self):
         self.items = []
 
@@ -14,7 +14,7 @@ class Stack:
     def is_empty(self):
         return len(self.items) == 0
 
-class Queue:
+class Queue: # Cola
     def __init__(self):
         self.items = []
 

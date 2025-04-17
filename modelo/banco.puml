@@ -28,7 +28,7 @@ class Banco {
   - cola_preferentes: Cola
   - pila_transacciones: Pila
   + agregar_cliente(cliente: Cliente): void
-  + atender_cliente(): void
+  + atender_cliente(cajero: Cajero): void
   + buscar_cliente(nombre: str): Cliente
 }
 

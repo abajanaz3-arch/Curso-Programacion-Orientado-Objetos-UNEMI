@@ -25,9 +25,9 @@ class Cajero:
 
 class Transaccion:
     def __init__(self, cliente, servicio, cajero, timestamp):
-        self.cliente = cliente
-        self.servicio = servicio
-        self.cajero = cajero
+        self.cliente = cliente # instancia de tipo Clase
+        self.servicio = servicio # instancia de tipo Clase
+        self.cajero = cajero # instancia de tipo Clase
         self.timestamp = timestamp
 
     def __str__(self):
