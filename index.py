@@ -1,12 +1,16 @@
 from src.tads.pila import Pila
 from src.tads.cola import Cola
+from src.dominio.clientes import Cliente
 
 def probar_pila():
     print("Prueba de Pila")
     pila = Pila()
-    pila.push(1)
-    pila.push(2)
-    pila.push(3)
+    c1 = Cliente('Ernesto','Normal')
+    c2 = Cliente('Juan','Preferente')
+    c3 = Cliente('Jose','Preferente')
+    pila.push(c1)
+    pila.push(c2)
+    pila.push(c3)
     print("Top:", pila.top())
     print("Size:", pila.size())
     print("Pop:", pila.pop())
@@ -15,9 +19,12 @@ def probar_pila():
 def probar_cola():
     print("\nPrueba de Cola")
     cola = Cola()
-    cola.push("A")
-    cola.push("B")
-    cola.push("C")
+    c1 = Cliente('Ernesto','Normal')
+    c2 = Cliente('Juan','Preferente')
+    c3 = Cliente('Jose','Preferente')
+    cola.push(c1)
+    cola.push(c2)
+    cola.push(c3)
     print("Top:", cola.top())
     print("Size:", cola.size())
     print("Pop:", cola.pop())
