@@ -1,0 +1,44 @@
+@startuml
+
+class Fecha{
+    - año: date
+    - mes: date
+    - dia: date
+}
+
+class Provincia{
+    - nombre: str
+    - lista_votantes: List<Votante>
+    + agregar_votantes(votante):
+}
+
+class Votante{
+    - cedula: str
+    - nombres : str
+    - codigo_lugar_votacion: str
+    - mesa_votacion: int
+}
+
+class Lugar{
+    - codigo_lugar_votacion: str
+    - direccion: str
+    - localidad: str
+}
+
+class PadronElectoral{
+    - fecha_actualizacion: Fecha
+    - lista_provincias: List<Provincia>
+    - lista_lugares: List<Lugar>
+
+    + agregar_provincias(provincia):
+    + agregar_lugares(lugar)
+}
+
+
+PadronElectoral --> Fecha: tiene
+PadronElectoral --> Provincia: contiene
+PadronElectoral --> Lugar: contiene
+Provincia --> Votante: contiene
+
+
+@enduml
