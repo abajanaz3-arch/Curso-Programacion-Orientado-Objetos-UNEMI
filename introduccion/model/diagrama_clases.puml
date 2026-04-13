@@ -1,0 +1,48 @@
+@startuml diagrama_clases
+
+skinparam classAttributeIconSize 0
+skinparam classFontSize 14
+
+class Persona {
+    - cedula: str
+    - nombre: str
+    - apellido: str
+    - ciudad: str
+    + __init__(cedula, nombre, apellido, ciudad)
+    + __str__(): str
+}
+
+class Cliente {
+    - monto: float
+    + __init__(cedula, nombre, apellido, ciudad, monto)
+}
+
+class Tad {
+    - random_max: int = 10
+    - tope: int
+    - vector: list
+    - matriz: list
+    - pila: list
+    - cola: list
+    - dic_intervalos_tarifas: dict
+    + __init__(tope)
+    + cargar_vector(): void
+    + cargar_matriz(): void
+    + apilar(objeto): bool
+    + desapilar(): object
+    + encolar(objeto): bool
+    + desencolar(): object
+    + presentar_pila(): void
+    + presentar_cola(): void
+    + cargar_rango_intervalos_tarifas(): void
+    + get_buscar_precio_para_peso(peso): dict
+    + get_key_por_peso(peso, list_keys_orden): str
+    + orden_por_burbuja(arreglo): list
+    + orden_por_seleccion(arreglo): list
+}
+
+Cliente --|> Persona : hereda
+
+Tad "1" o-- "0..*" Cliente : pila / cola
+
+@enduml

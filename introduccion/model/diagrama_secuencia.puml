@@ -1,0 +1,72 @@
+@startuml diagrama_secuencia
+
+actor Usuario as user
+participant "main.py" as main
+participant "Tad" as tad
+participant "JSON File" as json
+participant "Cliente" as cliente
+participant "Persona" as persona
+
+== Flujo: Búsqueda de precio por peso ==
+
+user -> main : ejecutar programa
+main -> tad : Tad(5)
+activate tad
+tad --> main : instancia tad
+deactivate tad
+
+main -> tad : cargar_rango_intervalos_tarifas()
+activate tad
+tad -> json : open('rango-intervalos-tarifas.json')
+json --> tad : datos JSON
+tad --> main : dic_intervalos_tarifas cargado
+deactivate tad
+
+main -> tad : get_buscar_precio_para_peso(5)
+activate tad
+tad -> tad : list(dic_intervalos_tarifas.keys())
+tad -> tad : orden_por_seleccion(list_keys)
+tad -> tad : get_key_por_peso(peso, list_keys_orden)
+tad --> main : value (dict con cost, price, top_limit)
+deactivate tad
+
+main -> user : print(value['price'])
+
+== Flujo: Uso de Pila con Clientes ==
+
+main -> cliente : Cliente('0926...', 'Ernesto', 'Guaman', 'Milagro', 1000)
+activate cliente
+cliente -> persona : Persona.__init__(cedula, nombre, apellido, ciudad)
+activate persona
+persona --> cliente : atributos inicializados
+deactivate persona
+cliente --> main : cliente1
+deactivate cliente
+
+main -> cliente : Cliente('0989...', 'Juan', 'Perez', 'Cuenca', 500)
+activate cliente
+cliente -> persona : Persona.__init__(cedula, nombre, apellido, ciudad)
+activate persona
+persona --> cliente : atributos inicializados
+deactivate persona
+cliente --> main : cliente2
+deactivate cliente
+
+main -> tad : apilar(cliente1)
+activate tad
+tad --> main : True
+deactivate tad
+
+main -> tad : apilar(cliente2)
+activate tad
+tad --> main : True
+deactivate tad
+
+main -> tad : presentar_pila()
+activate tad
+tad -> cliente : __str__()
+cliente --> tad : "cedula:nombre apellido: ciudad"
+tad -> user : print(cliente)
+deactivate tad
+
+@enduml
